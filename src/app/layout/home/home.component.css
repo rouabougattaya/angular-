@@ -1,0 +1,13 @@
+.good {
+background-color:green;
+color :aquamarine;
+padding: 10px;
+
+}
+
+.bad{
+background-color: red ;
+color: white;
+padding: 10px;
+
+}

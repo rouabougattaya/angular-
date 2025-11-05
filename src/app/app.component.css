@@ -1,0 +1,6 @@
+/* styles.css */
+.highlight {
+  background-color: yellow; /* fond jaune pour surbrillance */
+  padding: 10px;            /* espace intérieur pour mieux voir */
+  border: 1px solid black;  /* bordure pour délimiter l'élément */
+}

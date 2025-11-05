@@ -1,0 +1,75 @@
+<h2>Ajouter un événement</h2>
+
+<form [formGroup]="eventForm" (ngSubmit)="add()" class="event-form">
+
+  <!-- Section Informations principales -->
+  <div class="form-section">
+    <h3>Informations principales</h3>
+
+    <div class="form-group">
+      <label for="titre">Titre :</label>
+      <input id="titre" formControlName="titre" />
+      <small class="error" *ngIf="eventForm.get('titre')?.invalid && eventForm.get('titre')?.touched">
+        <span *ngIf="eventForm.get('titre')?.errors?.['required']">Titre obligatoire.</span>
+        <span *ngIf="eventForm.get('titre')?.errors?.['minlength']">Minimum 5 caractères.</span>
+        <span *ngIf="eventForm.get('titre')?.errors?.['pattern']">Lettres uniquement.</span>
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label for="desc">Description :</label>
+      <textarea id="desc" formControlName="desc"></textarea>
+      <small class="error" *ngIf="eventForm.get('desc')?.invalid && eventForm.get('desc')?.touched">
+        <span *ngIf="eventForm.get('desc')?.errors?.['required']">Description obligatoire.</span>
+        <span *ngIf="eventForm.get('desc')?.errors?.['minlength']">Minimum 30 caractères.</span>
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label for="date">Date :</label>
+      <input type="date" id="date" formControlName="date" />
+    </div>
+
+    <div class="form-group">
+      <label for="prix">Prix :</label>
+      <input id="prix" type="text" formControlName="prix" />
+    </div>
+
+    <div class="form-group">
+      <label for="nbPlace">Nombre de places :</label>
+      <input id="nbPlace" type="text" formControlName="nbPlace" />
+    </div>
+
+    <div class="form-group">
+      <label for="image">Image (URL) :</label>
+      <input id="image" type="text" formControlName="image" />
+    </div>
+  </div>
+
+  <!-- Section Lieu -->
+  <div class="form-section" formGroupName="place">
+    <h3>Lieu</h3>
+
+    <div class="form-group">
+      <label for="gov">Gouvernorat :</label>
+      <input id="gov" formControlName="gov" />
+    </div>
+
+    <div class="form-group">
+      <label for="prov">Province :</label>
+      <input id="prov" formControlName="prov" />
+    </div>
+
+    <div class="form-group">
+      <label for="postal_code">Code postal :</label>
+      <input id="postal_code" formControlName="postal_code" />
+    </div>
+  </div>
+
+  <!-- Bouton -->
+  <div class="form-actions">
+    <button type="submit" [disabled]="eventForm.invalid">Ajouter</button>
+
+  </div>
+
+</form>

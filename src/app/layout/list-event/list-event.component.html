@@ -1,0 +1,33 @@
+<div class="container mt-4">
+  <div class="row">
+    <div *ngFor="let event of listEvent" class="col-md-4 mb-4">
+      <div class="card h-100" style="width: 18rem;">
+        <div class="card-body">
+          <h5 class="card-title">{{ event.titre }}</h5>
+          <p class="card-text">
+            <img [src]="event.imageUrl" alt="{{ event.titre }}" class="card-img-top">
+            {{ event.description |json }} <br>
+            Prix : {{ event.prix |currency }}
+
+            date : {{event.date | date | uppercase }}<!--pipe-->
+
+            promo nbplaces1 : {{0.25| percent}}
+            <br>
+            nbplaces 2: {{event.nbplaces|number:'1.4-4'}}
+
+          </p>
+        <button (click)="click(event)" [disabled]="invalidee(event)"> 
+            Like ({{ event.nbLikes }}) 
+        </button>    
+
+        <!-- <button routerLink="eventdetails/{{event.id}}"> -->
+         <!-- Configuration de < child routes >  -->
+        <button [routerLink]="['eventdetails' ,event.id]"> 
+           show event
+        </button>     
+     
+    </div>
+  </div>
+</div>
+   <!-- Configuration de < child routes >  -->
+<router-outlet></router-outlet>
